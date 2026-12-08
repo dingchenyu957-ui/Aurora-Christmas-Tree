@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aurora Christmas Tree
 
-## Getting Started
+An open-source Three.js + Next.js Christmas tree experience inspired by a quiet winter night: luminous particles grow into a crystalline tree beneath animated aurora light, falling snow, and an icy reflective ground.
 
-First, run the development server:
+一个基于 Three.js 与 Next.js 的开源 3D 圣诞树作品：粒子构成树体，水晶星星沿螺旋轨迹引导生长，极光、降雪与冰面倒影共同组成沉浸式冬夜场景。
+
+## Visual Preview
+
+The interactive scene is the primary preview. A suitable browser capture can be added to `docs/screenshots/` after running the app locally; the existing local PNG was intentionally excluded because it contains terminal and local-environment details.
+
+## Features
+
+- **3D particle Christmas tree** — GPU-oriented particle and shader rendering forms the tree body.
+- **Crystal five-point star** — a glowing top star acts as the visual focus of the opening sequence.
+- **Star-led spiral growth** — the star guides a spiral ribbon and stardust path as the tree grows.
+- **Animated Aurora Borealis** — layered shader-driven aurora bands move across the night sky.
+- **Realtime ice reflection** — the ground uses a Three.js `Reflector` with a custom reflection shader.
+- **Layered snowfall** — multiple particle layers create depth, with reduced counts for smaller devices.
+- **Christmas ornaments** — baubles, bells, snowflakes, candy canes, stars, bows, and icicles can be enabled or disabled.
+- **Custom colors and themes** — preset themes plus color controls for the aurora, tree, ribbon, star, ornaments, and reflection.
+- **Persistent preferences** — theme and ornament settings are saved locally in the browser.
+
+## Tech Stack
+
+- Next.js 16.5 and React 19
+- TypeScript
+- Three.js 0.187
+- GSAP for timeline animation
+- Custom GLSL vertex and fragment shaders
+- Tailwind CSS tooling and lightweight component styling
+
+## Run Locally
+
+Requirements:
+
+- Node.js 20 or newer recommended
+- npm 10 or newer recommended
+- A WebGL-capable browser
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). For a production build:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm run start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Useful checks:
 
-## Learn More
+```bash
+npm run lint
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+src/
+  app/                 Next.js app shell and global styles
+  components/          Interactive experience and customization panel
+  scene/               Three.js scene manager, shaders, particles, and ornaments
+docs/screenshots/      Project preview image
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Common Questions
 
-## Deploy on Vercel
+### Why is the scene slow on my device?
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The scene uses real-time WebGL particles, shader effects, and reflections. Mobile and lower-capability devices automatically use reduced quality settings where supported. Closing other GPU-heavy tabs can also help.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Why does the first load need network access?
+
+The layout currently loads the Cormorant Garamond font through `next/font/google`. The interactive scene itself is implemented in the repository and does not depend on downloaded image, audio, model, or texture assets.
+
+### Are the bundled assets all MIT-licensed?
+
+The project source and original project materials are released under MIT. Third-party dependencies and the Google font remain subject to their own licenses; see their respective upstream license terms before redistributing them separately.
+
+## Roadmap
+
+- Improve mobile and low-power GPU tuning.
+- Add more authored scene presets and ornament arrangements.
+- Add accessibility refinements for the customization controls.
+- Prepare Electron + electron-builder packaging for macOS DMG and Windows EXE.
+- Add GitHub Actions workflows for tagged cross-platform builds and GitHub Releases.
+
+The desktop installers and automated release workflow are planned, but are not part of this source-only release yet.
+
+## License
+
+Aurora Christmas Tree is released under the [MIT License](LICENSE), copyright 2026 `dingchenyu957-ui`.
+
+Third-party dependencies, fonts, and any future externally sourced assets keep their own licenses and are not relicensed by this project.

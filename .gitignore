@@ -19,9 +19,12 @@
 
 # production
 /build
+/dist/
 
 # misc
 .DS_Store
+*.DS_Store
+截屏2026-12-05 22.32.50.png
 *.pem
 
 # debug
